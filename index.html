@@ -76,7 +76,7 @@ nav .links a.ig:hover{background:var(--roast)}
 .sparkle:nth-child(3){bottom:34%;left:0;animation-delay:-1.3s;color:#fff}
 
 /* bean mascot */
-.bean{width:min(250px,52vw);height:auto;overflow:visible;position:relative;z-index:1}
+.bean{width:min(250px,52vw);height:auto;overflow:visible;position:relative;z-index:1;margin-left:-28px}
 .bean .body{transform-box:view-box;transform-origin:105px 235px;animation:beanSway 5s ease-in-out infinite}
 .bean .sipper{transform-box:view-box;transform-origin:152px 165px;animation:sip 5s ease-in-out infinite}
 .bean .eyes{transform-box:fill-box;transform-origin:center;animation:sipEyes 5s ease-in-out infinite}
@@ -88,19 +88,13 @@ nav .links a.ig:hover{background:var(--roast)}
 
 /* dog */
 .dog-wrap{
-  position:relative;width:min(170px,36vw);margin-left:4px;cursor:pointer;
+  position:relative;width:min(170px,36vw);cursor:pointer;
   transform-origin:50% 100%;animation:tilt 6s ease-in-out infinite;
 }
-.dog-wrap img{
-  position:relative;z-index:1;display:block;width:100%;height:auto;
-  filter:drop-shadow(5px 8px 0 rgba(59,30,12,.3));
-  transition:transform .2s;
-}
-.dog-wrap:hover img{transform:scale(1.03)}
-.dog-wrap:active img{transform:scale(.98)}
-.dog-shadow{width:62%;height:14px;background:var(--espresso);opacity:.18;border-radius:50%;margin:-10px auto 0;filter:blur(1px)}
-.dog-tail{position:absolute;left:-8%;bottom:30%;width:26%;z-index:0}
-.dog-tail .wag{transform-box:fill-box;transform-origin:50% 100%;animation:tail 1.6s ease-in-out infinite}
+.dog-cartoon{display:block;width:100%;height:auto;transition:transform .2s}
+.dog-wrap:hover .dog-cartoon{transform:scale(1.03)}
+.dog-wrap:active .dog-cartoon{transform:scale(.98)}
+.dog-cartoon .wag{transform-box:fill-box;transform-origin:50% 100%;animation:tail 1.6s ease-in-out infinite}
 .purr{position:absolute;top:-6%;right:2%;font-weight:700;opacity:0;background:#fff;color:var(--espresso);border:2px solid var(--espresso);padding:4px 14px;border-radius:99px;pointer-events:none;z-index:3;white-space:nowrap}
 .purr.show{animation:purr 1.4s ease-out}
 .heart{position:absolute;pointer-events:none;font-size:1.4rem;animation:floatup 1.4s ease-out forwards;z-index:3}
@@ -122,6 +116,7 @@ h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:700}
 .menu-head{text-align:center;margin-bottom:8px}
 .menu-head h2{text-transform:uppercase;letter-spacing:.08em;font-size:clamp(1.8rem,5vw,2.6rem)}
 .menu-head .hand{font-size:1.4rem;color:var(--caramel)}
+.menu-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
 .item{
   display:flex;gap:16px;align-items:center;padding:16px 8px;border-bottom:2px dashed var(--tan);
   transition:transform .2s,background .2s;border-radius:14px;
@@ -158,7 +153,9 @@ h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:700}
 
 /* EVENTS */
 #events{background:var(--cream)}
-.events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:10px}
+.events-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.events-head .sub{margin-bottom:0}
+.events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0 10px}
 .event-card{
   background:#fff;border:3px solid var(--espresso);border-radius:22px;padding:20px 18px;
   box-shadow:6px 6px 0 var(--butter-deep);display:flex;flex-direction:column;
@@ -169,10 +166,26 @@ h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:700}
 .mini-table th{background:var(--butter);text-align:left;padding:6px 8px;font-size:.68rem;text-transform:uppercase;letter-spacing:.04em}
 .mini-table td{padding:6px 8px;border-top:1px dashed var(--tan)}
 .card-from{margin-top:auto;text-align:center;font-weight:700;color:var(--caramel);font-size:.95rem;padding-top:10px;border-top:2px dashed var(--tan)}
-.full-pricing{margin-top:4px;background:#fff;border:2px solid var(--espresso);border-radius:18px;padding:14px 20px}
+.full-pricing{background:#fff;border:2px solid var(--espresso);border-radius:18px;padding:14px 20px;margin-top:4px}
 .full-pricing summary{cursor:pointer;font-weight:700;color:var(--caramel);font-size:1.05rem}
 .full-pricing .pricing-card{margin-top:18px}
-@media (max-width:820px){.events-grid{grid-template-columns:1fr}}
+.bean-btn{
+  position:relative;flex:none;width:130px;height:100px;display:flex;align-items:center;justify-content:center;
+  text-decoration:none;cursor:pointer;animation:wiggle 3.2s ease-in-out infinite;transition:transform .15s;
+}
+.bean-btn:hover{transform:scale(1.06) rotate(-2deg)}
+.bean-btn:active{transform:scale(.97)}
+.bean-btn svg{position:absolute;inset:0;width:100%;height:100%}
+.bean-btn span{
+  position:relative;z-index:1;color:var(--butter);font-weight:700;text-transform:uppercase;
+  font-size:.92rem;line-height:1.15;text-align:center;letter-spacing:.01em;white-space:nowrap;
+}
+@media (max-width:820px){
+  .events-grid{grid-template-columns:1fr}
+  .events-head{justify-content:center;text-align:center}
+  .events-head .sub{margin:0 auto}
+  .bean-btn{margin:4px auto 0}
+}
 .pricing-card{
   background:#fff;border:3px solid var(--espresso);border-radius:24px;padding:26px 26px 22px;
   box-shadow:8px 8px 0 var(--butter-deep);margin-bottom:26px;
@@ -214,6 +227,10 @@ h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:700}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .order-card .btn{border:3px solid var(--espresso);width:100%;text-align:center;cursor:pointer;font-size:1.05rem}
 .order-note{font-size:.85rem;color:var(--roast);margin-top:14px;text-align:center}
+.disclaimer{
+  max-width:640px;margin:18px auto 0;text-align:center;font-size:1.05rem;color:var(--roast);
+  background:var(--butter);border:2px dashed var(--espresso);border-radius:14px;padding:10px 18px;
+}
 @media (max-width:600px){
   .order-card{padding:22px 18px}
   .field-row{grid-template-columns:1fr}
@@ -238,22 +255,24 @@ h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:700}
 
 /* FIND */
 #find{background:var(--butter)}
-.find-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
-.sticker-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.sticker{background:#fff;border:3px solid var(--espresso);border-radius:99px;padding:6px 16px;font-weight:600;transition:transform .2s}
-.sticker:hover{transform:rotate(-4deg) scale(1.08)}
-.badge{display:grid;place-items:center}
-.badge img{width:min(150px,70vw);height:auto;border-radius:50%;border:4px solid var(--espresso);box-shadow:8px 8px 0 var(--caramel);animation:wiggle 5s ease-in-out infinite;image-rendering:-webkit-optimize-contrast}
+.find-heading{text-align:center;font-size:1.5rem;margin:0 0 36px}
+.find-heading a{color:var(--caramel)}
+.cart-scene{position:relative;max-width:720px;margin:0 auto}
+.photo-row{display:flex;justify-content:center;gap:3%;position:relative;z-index:2;margin-bottom:-14px}
+.ig-photo{
+  width:16%;min-width:56px;aspect-ratio:1/1;background:#fff;border:3px dashed var(--espresso);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:4px 4px 0 rgba(59,30,12,.15);
+}
+.cart-illustration{width:100%;height:auto;display:block}
+@media (max-width:560px){
+  .photo-row{flex-wrap:wrap;gap:10px;margin-bottom:10px}
+  .ig-photo{width:27%;min-width:0}
+  .cart-illustration{display:none}
+}
 
 footer{background:var(--espresso);color:var(--butter);text-align:center;padding:36px 20px 90px}
 footer .hand{font-size:1.5rem}
 footer small{opacity:.75}
-
-/* walking dog */
-.walker{position:fixed;bottom:0;left:0;width:90px;z-index:15;pointer-events:none;animation:walk 26s linear infinite}
-.walker .leg{transform-box:fill-box;transform-origin:50% 0;animation:step .5s ease-in-out infinite alternate}
-.walker .leg.b{animation-direction:alternate-reverse}
-.walker .wtail{transform-origin:22px 40px;animation:tail 1s ease-in-out infinite}
 
 .paws{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .paws span{position:absolute;font-size:1.6rem;opacity:.16;animation:drift 12s linear infinite}
@@ -269,8 +288,6 @@ footer small{opacity:.75}
 @keyframes slosh{0%,100%{translate:-6px 0}50%{translate:6px 0}}
 @keyframes purr{0%{opacity:0;translate:0 10px}15%,70%{opacity:1;translate:0 -6px}100%{opacity:0;translate:0 -14px}}
 @keyframes floatup{to{translate:0 -70px;opacity:0}}
-@keyframes walk{from{translate:-120px 0}to{translate:calc(100vw + 40px) 0}}
-@keyframes step{from{rotate:-28deg}to{rotate:28deg}}
 @keyframes drift{from{translate:0 110%;rotate:0deg}to{translate:0 -20%;rotate:40deg}}
 /* bean: rest, lift mug to mouth, sip (tilt), lower, repeat */
 @keyframes beanSway{0%,100%{rotate:-2deg}50%{rotate:2deg}}
@@ -286,14 +303,14 @@ footer small{opacity:.75}
 @keyframes legs{0%,100%{rotate:0}50%{rotate:6deg}}
 
 @media (max-width:760px){
-  .hero .wrap,.find-grid{grid-template-columns:1fr}
+  .hero .wrap{grid-template-columns:1fr}
   .hero{padding-bottom:70px}
   .hero-art{min-height:250px}
   .btn.alt{margin-left:0;margin-top:10px}
   section{padding:48px 0}
-  .walker{width:70px}
   .logo span{font-size:.95rem}
   .menu-card{padding:22px 16px 20px}
+  .menu-cols{grid-template-columns:1fr}
 }
 @media (max-width:480px){
   nav{padding:8px 14px}
@@ -304,7 +321,6 @@ footer small{opacity:.75}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;scroll-behavior:auto!important}
   .bean .happy{opacity:0}
-  .walker{display:none}
 }
 </style>
 </head>
@@ -316,7 +332,6 @@ footer small{opacity:.75}
     <a href="#menu">Menu</a>
     <a href="#popups">Pop-ups</a>
     <a href="#events">Private Events</a>
-    <a href="#find">Find us</a>
     <a class="ig" href="#order">Order</a>
     <a class="ig" href="https://instagram.com/alittleroasted" target="_blank" rel="noopener">@alittleroasted</a>
   </div>
@@ -337,6 +352,32 @@ footer small{opacity:.75}
     <div class="hero-art">
       <span class="sparkle">✦</span><span class="sparkle">✦</span><span class="sparkle">✦</span>
       <div class="purr" id="purr">woof woof</div>
+
+      <!-- dog -->
+      <div class="dog-wrap" id="dog" role="img" aria-label="Theo the dog. Tap for a woof.">
+        <svg class="dog-cartoon" viewBox="0 0 200 220" aria-hidden="true">
+          <ellipse cx="100" cy="206" rx="52" ry="7" fill="#3b1e0c" opacity=".18"/>
+          <path class="wag" d="M142 150 C 182 142, 188 98, 160 78" fill="none" stroke="#8a5a33" stroke-width="15" stroke-linecap="round"/>
+          <rect x="70" y="178" width="16" height="28" rx="7" fill="#8a5a33" stroke="#3b1e0c" stroke-width="4"/>
+          <rect x="114" y="178" width="16" height="28" rx="7" fill="#8a5a33" stroke="#3b1e0c" stroke-width="4"/>
+          <path d="M66 76 C 28 82, 20 120, 44 142 C 53 130, 58 100, 66 76 Z" fill="#8a5a33" stroke="#3b1e0c" stroke-width="4"/>
+          <path d="M134 76 C 172 82, 180 120, 156 142 C 147 130, 142 100, 134 76 Z" fill="#8a5a33" stroke="#3b1e0c" stroke-width="4"/>
+          <ellipse cx="100" cy="142" rx="46" ry="40" fill="#b9733a" stroke="#3b1e0c" stroke-width="5"/>
+          <circle cx="100" cy="92" r="42" fill="#b9733a" stroke="#3b1e0c" stroke-width="5"/>
+          <circle cx="68" cy="66" r="15" fill="#b9733a" stroke="#3b1e0c" stroke-width="4"/>
+          <circle cx="84" cy="51" r="16" fill="#b9733a" stroke="#3b1e0c" stroke-width="4"/>
+          <circle cx="102" cy="46" r="17" fill="#b9733a" stroke="#3b1e0c" stroke-width="4"/>
+          <circle cx="120" cy="51" r="16" fill="#b9733a" stroke="#3b1e0c" stroke-width="4"/>
+          <circle cx="135" cy="66" r="15" fill="#b9733a" stroke="#3b1e0c" stroke-width="4"/>
+          <ellipse cx="100" cy="103" rx="23" ry="18" fill="#d9a86c" stroke="#3b1e0c" stroke-width="4"/>
+          <ellipse cx="100" cy="98" rx="8" ry="6" fill="#3b1e0c"/>
+          <circle cx="83" cy="80" r="4.5" fill="#3b1e0c"/>
+          <circle cx="117" cy="80" r="4.5" fill="#3b1e0c"/>
+          <circle cx="85" cy="77" r="1.4" fill="#fff"/><circle cx="119" cy="77" r="1.4" fill="#fff"/>
+          <path d="M70 120 q30 15 60 0" fill="none" stroke="#c8873f" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="100" cy="127" r="6" fill="#fde7ae" stroke="#3b1e0c" stroke-width="2.5"/>
+        </svg>
+      </div>
 
       <!-- coffee bean mascot sipping hot coffee -->
       <svg class="bean" viewBox="0 0 240 260" role="img" aria-label="The A Little Roasted coffee bean sipping a hot coffee">
@@ -370,15 +411,6 @@ footer small{opacity:.75}
           <circle cx="132" cy="168" r="9" fill="#d9b48a" stroke="#3b1e0c" stroke-width="4"/>
         </g>
       </svg>
-
-      <!-- dog -->
-      <div class="dog-wrap" id="dog" role="img" aria-label="Theo, Justine's dog. Tap for a woof.">
-        <svg class="dog-tail" viewBox="0 0 60 90" aria-hidden="true">
-          <path class="wag" d="M30 88 C 2 78, 4 36, 24 8" fill="none" stroke="#b9733a" stroke-width="15" stroke-linecap="round"/>
-        </svg>
-        <img src="assets/dog.webp" alt="Theo, the A Little Roasted mascot dog, a curly red poodle">
-        <div class="dog-shadow"></div>
-      </div>
     </div>
   </div>
 </header>
@@ -396,32 +428,39 @@ footer small{opacity:.75}
         <p class="hand" style="margin:0;font-size:1.3rem">coffee | matcha | housemade syrups</p>
       </div>
 
-      <div class="item">
-        <div class="cup" style="background:#ffd27a"></div>
-        <div><h3>Seasonal Drink</h3><p>TBA on IG <a href="https://instagram.com/alittleroasted" target="_blank" rel="noopener">@alittleroasted</a>.</p></div>
-      </div>
-      <div class="item">
-        <div class="cup" style="background:#d9a86c"></div>
-        <div><h3>Banana Bread</h3><p>Available as espresso or matcha.</p></div>
-      </div>
-      <div class="item">
-        <div class="cup" style="background:#e0a94f"></div>
-        <div><h3>Honey Cinnamon</h3><p>Available as espresso or matcha.</p></div>
-      </div>
-      <div class="item">
-        <div class="cup" style="background:#b9733a"></div>
-        <div><h3>Maple Brown Sugar</h3><p>Available as espresso or matcha.</p></div>
-      </div>
-      <div class="item">
-        <div class="cup" style="background:#f3e3bd"></div>
-        <div><h3>Vanilla Bean</h3><p>Available as espresso or matcha.</p></div>
-      </div>
-      <div class="item">
-        <div class="cup" style="background:linear-gradient(#ffb3c9,#9fd18b)"></div>
-        <div><h3>Strawberry Matcha</h3><p>Matcha with strawberry puree.</p></div>
+      <div class="menu-cols">
+        <div>
+          <div class="item">
+            <div class="cup" style="background:#ffd27a"></div>
+            <div><h3>Seasonal Drink</h3><p>TBA on IG <a href="https://instagram.com/alittleroasted" target="_blank" rel="noopener">@alittleroasted</a>.</p></div>
+          </div>
+          <div class="item">
+            <div class="cup" style="background:#d9a86c"></div>
+            <div><h3>Banana Bread</h3><p>Available as espresso or matcha.</p></div>
+          </div>
+          <div class="item">
+            <div class="cup" style="background:#e0a94f"></div>
+            <div><h3>Honey Cinnamon</h3><p>Available as espresso or matcha.</p></div>
+          </div>
+        </div>
+        <div>
+          <div class="item">
+            <div class="cup" style="background:#b9733a"></div>
+            <div><h3>Maple Brown Sugar</h3><p>Available as espresso or matcha.</p></div>
+          </div>
+          <div class="item">
+            <div class="cup" style="background:#f3e3bd"></div>
+            <div><h3>Vanilla Bean</h3><p>Available as espresso or matcha.</p></div>
+          </div>
+          <div class="item">
+            <div class="cup" style="background:linear-gradient(#ffb3c9,#9fd18b)"></div>
+            <div><h3>Strawberry Matcha</h3><p>Matcha with strawberry puree.</p></div>
+          </div>
+        </div>
       </div>
     </div>
     <p style="text-align:center;margin-top:28px"><a class="btn" href="#order">Order now</a></p>
+    <p class="disclaimer hand">Order Monday - Thursday by 6pm and pick up Saturday at Pop-Up location! Pay via Zelle at time of pick-up.</p>
   </div>
 </section>
 
@@ -458,9 +497,20 @@ footer small{opacity:.75}
 
 <section id="events">
   <div class="wrap">
-    <div class="eyebrow hand">private events</div>
-    <h2>Let's cater your next one.</h2>
-    <p class="sub">Coffee and matcha, your way: a live latte bar, bottled drinks for pickup, or a DIY pour bar. Prices are starting package rates and subject to final event details, location and availability.</p>
+    <div class="events-head">
+      <div>
+        <div class="eyebrow hand">private events</div>
+        <h2>Let's cater your next one.</h2>
+        <p class="sub">Coffee and matcha, your way: a live latte bar, bottled drinks for pickup, or a DIY pour bar. Prices are starting package rates and subject to final event details, location and availability.</p>
+      </div>
+      <a class="bean-btn" href="#order" aria-label="Order now">
+        <svg viewBox="0 0 260 200" aria-hidden="true">
+          <ellipse cx="130" cy="100" rx="118" ry="84" fill="var(--roast)" stroke="var(--espresso)" stroke-width="6" transform="rotate(-6 130 100)"/>
+          <path d="M36 86 C 88 36, 172 164, 224 112" fill="none" stroke="#3b1e0c" stroke-width="9" stroke-linecap="round" opacity=".45"/>
+        </svg>
+        <span>Order Now!</span>
+      </a>
+    </div>
 
     <div class="events-grid">
       <div class="event-card">
@@ -540,7 +590,7 @@ footer small{opacity:.75}
       </div>
     </details>
 
-    <p class="events-cta hand">Let's create something special for your event. <a href="#order">Get a quote</a> or message <a href="https://instagram.com/alittleroasted" target="_blank" rel="noopener">@alittleroasted</a></p>
+    <p class="events-cta hand">Questions first? Message <a href="https://instagram.com/alittleroasted" target="_blank" rel="noopener">@alittleroasted</a></p>
   </div>
 </section>
 
@@ -597,6 +647,7 @@ footer small{opacity:.75}
       <button class="btn" type="submit" id="order-submit">Submit!</button>
       <p class="order-note">We'll reply by email to confirm details, pricing and timing. Questions first? Message <a href="https://instagram.com/alittleroasted" target="_blank" rel="noopener">@alittleroasted</a>.</p>
     </form>
+    <p class="disclaimer hand">Order Monday - Thursday by 6pm and pick up Saturday at Pop-Up location! Pay via Zelle at time of pick-up.</p>
   </div>
 </section>
 
@@ -606,24 +657,31 @@ footer small{opacity:.75}
     <p class="hand" style="font-size:1.5rem;margin:0 0 14px">Thanks for your order with A Little Roasted!</p>
     <p>We'll follow up by email within 24-48 hours to confirm pricing, timing and any final details.</p>
     <p>Questions in the meantime? Message us on Instagram <a href="https://instagram.com/alittleroasted" target="_blank" rel="noopener">@alittleroasted</a>.</p>
-    <p style="margin-top:18px">Thanks for supporting a little coffee cart with big feelings,<br>Justine<br>A Little Roasted</p>
+    <p style="margin-top:18px">Can't wait to pour you something good,<br>Justine<br>A Little Roasted</p>
   </div>
 </div>
 
 <section id="find">
-  <div class="wrap find-grid">
-    <div>
-      <div class="eyebrow hand">the story</div>
-      <h2>Small batch. Big feelings.</h2>
-      <p class="sub" style="margin-bottom:0">A Little Roasted is Justine's coffee cart: coffee and matcha with housemade syrups. Follow along for new flavors and pop-up drops.</p>
-      <div class="sticker-row">
-        <span class="sticker">🍯 Housemade syrups</span>
-        <span class="sticker">🍵 Matcha too</span>
-        <span class="sticker">☕ Coffee cart</span>
+  <div class="wrap">
+    <p class="find-heading hand">Follow along on Instagram <a href="https://instagram.com/alittleroasted" target="_blank" rel="noopener">@alittleroasted</a></p>
+    <div class="cart-scene">
+      <div class="photo-row">
+        <div class="ig-photo" style="transform:rotate(-6deg)">📷</div>
+        <div class="ig-photo" style="transform:rotate(3deg)">📷</div>
+        <div class="ig-photo" style="transform:rotate(-2deg)">📷</div>
+        <div class="ig-photo" style="transform:rotate(5deg)">📷</div>
+        <div class="ig-photo" style="transform:rotate(-4deg)">📷</div>
       </div>
-      <p style="margin-top:22px"><a class="btn" href="https://instagram.com/alittleroasted" target="_blank" rel="noopener">@alittleroasted on IG</a></p>
+      <svg class="cart-illustration" viewBox="0 0 600 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <rect x="30" y="34" width="540" height="62" rx="12" fill="var(--roast)" stroke="var(--espresso)" stroke-width="5"/>
+        <rect x="30" y="20" width="540" height="20" rx="10" fill="var(--caramel)" stroke="var(--espresso)" stroke-width="5"/>
+        <rect x="70" y="92" width="460" height="10" fill="var(--espresso)"/>
+        <circle cx="130" cy="118" r="22" fill="var(--espresso)"/>
+        <circle cx="130" cy="118" r="9" fill="var(--butter)"/>
+        <circle cx="470" cy="118" r="22" fill="var(--espresso)"/>
+        <circle cx="470" cy="118" r="9" fill="var(--butter)"/>
+      </svg>
     </div>
-    <div class="badge"><img src="assets/logo.png" alt="A Little Roasted, Justine's Coffee Cart logo"></div>
   </div>
 </section>
 
@@ -631,21 +689,6 @@ footer small{opacity:.75}
   <div class="hand">a little roasted · Justine's Coffee Cart</div>
   <p><a href="https://instagram.com/alittleroasted" target="_blank" rel="noopener">instagram.com/alittleroasted</a></p>
 </footer>
-
-<!-- walking dog -->
-<svg class="walker" viewBox="0 0 90 60" aria-hidden="true">
-  <path class="wtail" d="M18 38 C 2 32, 0 18, 10 12" fill="none" stroke="#b9733a" stroke-width="7" stroke-linecap="round"/>
-  <rect class="leg b" x="26" y="42" width="7" height="16" rx="3.5" fill="#8a5a33"/>
-  <rect class="leg" x="56" y="42" width="7" height="16" rx="3.5" fill="#8a5a33"/>
-  <ellipse cx="44" cy="38" rx="27" ry="15" fill="#b9733a"/>
-  <rect class="leg" x="32" y="42" width="7" height="16" rx="3.5" fill="#b9733a"/>
-  <rect class="leg b" x="62" y="42" width="7" height="16" rx="3.5" fill="#b9733a"/>
-  <circle cx="74" cy="27" r="14" fill="#b9733a"/>
-  <path d="M63 18 q-8 -4 -10 4 q2 7 10 5z" fill="#8a5a33"/>
-  <path d="M85 18 q8 -4 10 4 q-2 7 -10 5z" fill="#8a5a33"/>
-  <ellipse cx="86" cy="31" rx="7" ry="5" fill="#d9b48a"/>
-  <circle cx="78" cy="24" r="2" fill="#3b1e0c"/><circle cx="90" cy="30" r="2.5" fill="#3b1e0c"/>
-</svg>
 
 <script>
 // drifting paw prints
