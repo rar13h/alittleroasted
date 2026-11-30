@@ -219,6 +219,23 @@ h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:700}
   .field-row{grid-template-columns:1fr}
 }
 
+.thanks-overlay{
+  display:none;position:fixed;inset:0;background:rgba(59,30,12,.55);z-index:50;
+  align-items:center;justify-content:center;padding:20px;
+}
+.thanks-overlay.show{display:flex}
+.thanks-card{
+  position:relative;max-width:460px;width:100%;background:#fff;border:3px solid var(--espresso);
+  border-radius:24px;padding:30px 28px;box-shadow:8px 8px 0 var(--caramel);
+  animation:popIn .25s ease-out;
+}
+.thanks-card p{margin:0 0 12px;font-size:.98rem}
+.thanks-close{
+  position:absolute;top:10px;right:14px;background:none;border:none;font-size:1.6rem;line-height:1;
+  color:var(--espresso);cursor:pointer;
+}
+@keyframes popIn{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
+
 /* FIND */
 #find{background:var(--butter)}
 .find-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
@@ -533,7 +550,7 @@ footer small{opacity:.75}
     <h2>Let's get you something good.</h2>
     <p class="sub">Bottled lattes, a DIY bar, or booking the live latte bar for your event — tell us what you need and we'll follow up to confirm.</p>
 
-    <form class="order-card" action="https://formspree.io/f/xoedoabo" method="POST">
+    <form class="order-card" id="order-form" action="https://formspree.io/f/xoedoabo" method="POST">
       <input type="hidden" name="_subject" value="New order — A Little Roasted">
 
       <div class="field-row">
@@ -577,11 +594,21 @@ footer small{opacity:.75}
       <label for="o-notes">Anything else we should know?</label>
       <textarea id="o-notes" name="notes" placeholder="Optional"></textarea>
 
-      <button class="btn" type="submit">Send order</button>
+      <button class="btn" type="submit" id="order-submit">Submit!</button>
       <p class="order-note">We'll reply by email to confirm details, pricing and timing. Questions first? Message <a href="https://instagram.com/alittleroasted" target="_blank" rel="noopener">@alittleroasted</a>.</p>
     </form>
   </div>
 </section>
+
+<div class="thanks-overlay" id="thanks-overlay">
+  <div class="thanks-card">
+    <button class="thanks-close" id="thanks-close" aria-label="Close">&times;</button>
+    <p class="hand" style="font-size:1.5rem;margin:0 0 14px">Thanks for your order with A Little Roasted!</p>
+    <p>We'll follow up by email within 24-48 hours to confirm pricing, timing and any final details.</p>
+    <p>Questions in the meantime? Message us on Instagram <a href="https://instagram.com/alittleroasted" target="_blank" rel="noopener">@alittleroasted</a>.</p>
+    <p style="margin-top:18px">Thanks for supporting a little coffee cart with big feelings,<br>Justine<br>A Little Roasted</p>
+  </div>
+</div>
 
 <section id="find">
   <div class="wrap find-grid">
@@ -647,6 +674,46 @@ dog.addEventListener("click",function(){
     setTimeout(function(x){x.remove()},1700,h);
   }
 });
+
+// order form: submit via fetch so we can show our own thank-you popup instead of leaving the page
+(function(){
+  var form=document.getElementById("order-form");
+  var submitBtn=document.getElementById("order-submit");
+  var overlay=document.getElementById("thanks-overlay");
+  var closeBtn=document.getElementById("thanks-close");
+
+  function openThanks(){
+    overlay.classList.add("show");
+  }
+  function closeThanks(){
+    overlay.classList.remove("show");
+  }
+  closeBtn.addEventListener("click", closeThanks);
+  overlay.addEventListener("click", function(e){ if(e.target===overlay) closeThanks(); });
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+    fetch(form.action, {
+      method: "POST",
+      body: new FormData(form),
+      headers: { "Accept": "application/json" }
+    }).then(function(res){
+      if(res.ok){
+        form.reset();
+        openThanks();
+      } else {
+        alert("Something went wrong sending your order — please try again or message @alittleroasted on Instagram.");
+      }
+    }).catch(function(){
+      alert("Something went wrong sending your order — please try again or message @alittleroasted on Instagram.");
+    }).finally(function(){
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit!";
+    });
+  });
+})();
 </script>
 </body>
 </html>
