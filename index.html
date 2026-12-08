@@ -583,7 +583,7 @@ footer .powered-by a{color:inherit}
           <tr><td>Up to 150</td><td>$1,250</td><td>$1,450</td><td>$1,650</td><td>4 hours</td></tr>
         </table></div>
         <p class="fine"><b>Extra service time:</b> $100 per additional hour for events under 100 guests. For 100+ guests, additional time is quoted individually.</p>
-        <p class="fine"><b>Additional drinks:</b> $6.50 per coffee or $7.50 per matcha. Extra service time does not increase the included drink count.</p>
+        <p class="fine"><b>Additional drinks:</b> $10 per coffee or matcha. Extra service time does not increase the included drink count.</p>
       </div>
 
       <div class="pricing-card">
@@ -610,7 +610,7 @@ footer .powered-by a{color:inherit}
     <p class="sub">Bottled lattes or booking the live latte bar for your event? Tell us what you need and we'll follow up to confirm.</p>
 
     <form class="order-card" id="order-form" action="https://formspree.io/f/xoedoabo" method="POST">
-      <input type="hidden" name="_subject" value="New order — A Little Roasted">
+      <input type="hidden" name="_subject" value="New inquiry: A Little Roasted">
 
       <div class="field-row">
         <div>
@@ -661,7 +661,7 @@ footer .powered-by a{color:inherit}
 <div class="thanks-overlay" id="thanks-overlay">
   <div class="thanks-card">
     <button class="thanks-close" id="thanks-close" aria-label="Close">&times;</button>
-    <p class="hand" style="font-size:1.5rem;margin:0 0 14px">Thanks for your order with A Little Roasted!</p>
+    <p class="hand" style="font-size:1.5rem;margin:0 0 14px">Thanks for your inquiry with A Little Roasted!</p>
     <p>We'll follow up by email within 24-48 hours to confirm pricing, timing and any final details.</p>
     <p>Questions in the meantime? Message us on Instagram <a href="https://instagram.com/alittleroasted" target="_blank" rel="noopener">@alittleroasted</a>.</p>
     <p style="margin-top:18px">Can't wait to pour you something good,<br>Justine<br>A Little Roasted</p>
@@ -757,10 +757,10 @@ dog.addEventListener("click",function(){
         form.reset();
         openThanks();
       } else {
-        alert("Something went wrong sending your order — please try again or message @alittleroasted on Instagram.");
+        alert("Something went wrong sending your inquiry. Please try again or message @alittleroasted on Instagram.");
       }
     }).catch(function(){
-      alert("Something went wrong sending your order — please try again or message @alittleroasted on Instagram.");
+      alert("Something went wrong sending your inquiry. Please try again or message @alittleroasted on Instagram.");
     }).finally(function(){
       submitBtn.disabled = false;
       submitBtn.textContent = "Submit!";
