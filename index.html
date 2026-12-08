@@ -182,6 +182,9 @@ h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:700}
 .mini-table th{background:var(--butter);text-align:left;padding:6px 8px;font-size:.68rem;text-transform:uppercase;letter-spacing:.04em}
 .mini-table td{padding:6px 8px;border-top:1px dashed var(--tan)}
 .card-from{margin-top:auto;text-align:center;font-weight:700;color:var(--caramel);font-size:.95rem;padding-top:10px;border-top:2px dashed var(--tan)}
+#full-pricing{scroll-margin-top:90px}
+.view-more{display:block;text-decoration:none;cursor:pointer}
+.view-more:hover{text-decoration:underline}
 .full-pricing{background:#fff;border:2px solid var(--espresso);border-radius:18px;padding:14px 20px;margin-top:4px}
 .full-pricing summary{cursor:pointer;font-weight:700;color:var(--caramel);font-size:1.05rem}
 .full-pricing .pricing-card{margin-top:18px}
@@ -555,11 +558,9 @@ footer .powered-by a{color:inherit}
         <table class="mini-table">
           <tr><th>Guests</th><th>Coffee+matcha</th></tr>
           <tr><td>Up to 30</td><td>$450</td></tr>
-          <tr><td>Up to 50</td><td>$650</td></tr>
           <tr><td>Up to 100</td><td>$1,150</td></tr>
-          <tr><td>Up to 150</td><td>$1,650</td></tr>
         </table>
-        <div class="card-from">From $350</div>
+        <a class="card-from view-more" href="#full-pricing">View more</a>
       </div>
 
       <div class="event-card">
@@ -576,7 +577,7 @@ footer .powered-by a{color:inherit}
 
     </div>
 
-    <details class="full-pricing">
+    <details class="full-pricing" id="full-pricing">
       <summary class="hand">See full pricing for both packages</summary>
 
       <div class="pricing-card">
@@ -774,6 +775,12 @@ dog.addEventListener("click",function(){
     });
   });
 })();
+</script>
+<script>
+document.querySelectorAll('.view-more').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();const d=document.getElementById('full-pricing');d.open=true;
+  d.scrollIntoView({behavior:'smooth',block:'start'});
+}));
 </script>
 </body>
 </html>
