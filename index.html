@@ -171,7 +171,7 @@ h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:700}
 #events{background:var(--cream)}
 .events-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
 .events-head .sub{margin-bottom:0}
-.events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0 10px}
+.events-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:28px 0 10px}
 .event-card{
   background:#fff;border:3px solid var(--espresso);border-radius:22px;padding:20px 18px;
   box-shadow:6px 6px 0 var(--butter-deep);display:flex;flex-direction:column;
@@ -489,8 +489,7 @@ footer .powered-by a{color:inherit}
         </div>
       </div>
     </div>
-    <p style="text-align:center;margin-top:28px"><a class="btn" href="#order">Order now</a></p>
-    <p class="disclaimer hand">Order Monday - Thursday by 6pm and pick up Saturday at Pop-Up location! Pay via Zelle at time of pick-up.</p>
+    <p style="text-align:center;margin-top:28px"><a class="btn" href="#order">Inquire now</a></p>
   </div>
 </section>
 
@@ -531,14 +530,14 @@ footer .powered-by a{color:inherit}
       <div>
         <div class="eyebrow hand">private events</div>
         <h2>Let's cater your next one.</h2>
-        <p class="sub">Coffee and matcha, your way: a live latte bar, bottled drinks for pickup, or a DIY pour bar. Prices are starting package rates and subject to final event details, location and availability.</p>
+        <p class="sub">Coffee and matcha, your way: a live latte bar or bottled drinks for pickup. Prices are starting package rates and subject to final event details, location and availability.</p>
       </div>
-      <a class="bean-btn" href="#order" aria-label="Order now">
+      <a class="bean-btn" href="#order" aria-label="Inquire now">
         <svg viewBox="0 0 260 200" aria-hidden="true">
           <ellipse cx="130" cy="100" rx="118" ry="84" fill="var(--roast)" stroke="var(--espresso)" stroke-width="6" transform="rotate(-6 130 100)"/>
           <path d="M36 86 C 88 36, 172 164, 224 112" fill="none" stroke="#3b1e0c" stroke-width="9" stroke-linecap="round" opacity=".45"/>
         </svg>
-        <span>Order Now!</span>
+        <span>Inquire Now!</span>
       </a>
     </div>
 
@@ -568,24 +567,13 @@ footer .powered-by a{color:inherit}
         <div class="card-from">Per bottle</div>
       </div>
 
-      <div class="event-card">
-        <h3>Pour &amp; Enjoy DIY</h3>
-        <p class="tagline">Self-serve pitchers, cups, lids &amp; straws included.</p>
-        <table class="mini-table">
-          <tr><th>20 drinks</th><th>Price</th></tr>
-          <tr><td>Coffee</td><td>$130</td></tr>
-          <tr><td>Matcha</td><td>$150</td></tr>
-          <tr><td>Mixed</td><td>$140</td></tr>
-        </table>
-        <div class="card-from">Ice not provided</div>
-      </div>
     </div>
 
     <details class="full-pricing">
-      <summary class="hand">See full pricing for all three packages</summary>
+      <summary class="hand">See full pricing for both packages</summary>
 
       <div class="pricing-card">
-        <h3>01 | The Live Latte Bar</h3>
+        <h3>The Live Latte Bar</h3>
         <p class="tagline">Freshly prepared coffee and matcha, crafted on-site for your guests. Package pricing includes a set number of drinks and the listed service time.</p>
         <div class="table-scroll"><table class="pricing-table">
           <tr><th>Guests</th><th>Coffee only</th><th>Matcha only</th><th>Coffee + matcha</th><th>Service</th></tr>
@@ -599,7 +587,7 @@ footer .powered-by a{color:inherit}
       </div>
 
       <div class="pricing-card">
-        <h3>02 | Bottled &amp; Ready to Enjoy</h3>
+        <h3>Bottled &amp; Ready to Enjoy</h3>
         <p class="tagline">Freshly made, individually bottled lattes for meetings, gifting, and grab-and-go events.</p>
         <div class="table-scroll"><table class="pricing-table" style="min-width:380px">
           <tr><th>Order size</th><th>Coffee / bottle</th><th>Matcha / bottle</th></tr>
@@ -609,15 +597,6 @@ footer .powered-by a{color:inherit}
         </table></div>
       </div>
 
-      <div class="pricing-card">
-        <h3>03 | Pour &amp; Enjoy DIY Bar</h3>
-        <p class="tagline">Pre-made pitchers for a self-serve latte station, with cups, lids and straws included. Cold foam available upon request. <b>Ice is not provided.</b></p>
-        <div class="table-scroll"><table class="pricing-table" style="min-width:380px">
-          <tr><th>Servings</th><th>Coffee</th><th>Matcha</th><th>Mixed</th></tr>
-          <tr><td>20 drinks</td><td>$130</td><td>$150</td><td>$140</td></tr>
-        </table></div>
-        <p class="fine">Larger DIY orders, specialty flavors, cold foam, delivery and travel are quoted based on event details.</p>
-      </div>
     </details>
 
     <p class="events-cta hand">Questions first? Message <a href="https://instagram.com/alittleroasted" target="_blank" rel="noopener">@alittleroasted</a></p>
@@ -628,7 +607,7 @@ footer .powered-by a{color:inherit}
   <div class="wrap">
     <div class="eyebrow hand">place an order</div>
     <h2>Let's get you something good.</h2>
-    <p class="sub">Bottled lattes, a DIY bar, or booking the live latte bar for your event — tell us what you need and we'll follow up to confirm.</p>
+    <p class="sub">Bottled lattes or booking the live latte bar for your event? Tell us what you need and we'll follow up to confirm.</p>
 
     <form class="order-card" id="order-form" action="https://formspree.io/f/xoedoabo" method="POST">
       <input type="hidden" name="_subject" value="New order — A Little Roasted">
@@ -655,18 +634,16 @@ footer .powered-by a{color:inherit}
         </div>
       </div>
 
-      <label for="o-type">What are you ordering?</label>
+      <label for="o-type">What are you inquiring about?</label>
       <select id="o-type" name="order_type" required>
         <option value="">Choose one…</option>
-        <option>Bottled lattes (pickup)</option>
-        <option>Pour &amp; Enjoy DIY bar</option>
-        <option>Live latte bar (event)</option>
-        <option>Pop-up pre-order</option>
+        <option>Private Events</option>
+        <option>Pop-Up Request</option>
         <option>Something else</option>
       </select>
 
-      <label for="o-details">Flavors, quantity &amp; guest count</label>
-      <textarea id="o-details" name="order_details" placeholder="e.g. 20 bottles, half honey cinnamon / half vanilla bean, espresso-based" required></textarea>
+      <label for="o-details">Guest count</label>
+      <input id="o-details" type="number" name="guest_count" min="1" inputmode="numeric" placeholder="e.g. 50" required>
 
       <label for="o-location">Pickup or event location</label>
       <input id="o-location" type="text" name="location" placeholder="Address or general area">
@@ -677,7 +654,7 @@ footer .powered-by a{color:inherit}
       <button class="btn" type="submit" id="order-submit">Submit!</button>
       <p class="order-note">We'll reply by email to confirm details, pricing and timing. Questions first? Email <a href="mailto:alittleroasted@gmail.com">alittleroasted@gmail.com</a>.</p>
     </form>
-    <p class="disclaimer hand">Order Monday - Thursday by 6pm and pick up Saturday at Pop-Up location! Pay via Zelle at time of pick-up.</p>
+    <p class="disclaimer hand">Pay via Zelle at time of pick-up.</p>
   </div>
 </section>
 
